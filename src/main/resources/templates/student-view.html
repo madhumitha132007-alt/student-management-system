@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile - Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container-main">
+        <div class="card" style="max-width:600px; margin:0 auto;">
+            <h2 th:text="${student.name}"></h2>
+
+            <div class="info-row">
+                <div class="label">Roll Number</div>
+                <div th:text="${student.rollNumber}"></div>
+            </div>
+            <div class="info-row">
+                <div class="label">Email</div>
+                <div th:text="${student.email}"></div>
+            </div>
+            <div class="info-row">
+                <div class="label">Department</div>
+                <div th:text="${student.department}"></div>
+            </div>
+            <div class="info-row">
+                <div class="label">Year</div>
+                <div th:text="${student.year}"></div>
+            </div>
+            <div class="info-row">
+                <div class="label">Phone</div>
+                <div th:text="${student.phone}"></div>
+            </div>
+
+            <div style="margin-top:20px;">
+                <a th:href="@{/attendance/{id}(id=${student.id})}" class="btn btn-secondary">Attendance</a>
+                <a th:href="@{/marks/{id}(id=${student.id})}" class="btn btn-secondary">Marks</a>
+                <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn btn-primary">Edit</a>
+                <a th:href="@{/students}" class="btn btn-secondary">Back</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

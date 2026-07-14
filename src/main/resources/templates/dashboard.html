@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container-main">
+        <h2>Welcome back 👋</h2>
+        <p style="color:#6b7280;">Here's a quick overview of your Student Management System.</p>
+
+        <div class="card stat-card">
+            <div class="stat-number" th:text="${totalStudents}">0</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+
+        <div class="card">
+            <h3>Quick Actions</h3>
+            <a th:href="@{/students}" class="btn btn-primary">📋 View All Students</a>
+            <a th:href="@{/students/new}" class="btn btn-secondary">➕ Add New Student</a>
+        </div>
+    </div>
+</body>
+</html>

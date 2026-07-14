@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students - Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/navbar :: navbar}"></div>
+
+    <div class="container-main">
+        <div class="page-header">
+            <h2>All Students</h2>
+            <a th:href="@{/students/new}" class="btn btn-primary">➕ Add Student</a>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Roll No</th>
+                        <th>Name</th>
+                        <th>Department</th>
+                        <th>Year</th>
+                        <th>Email</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="student : ${students}">
+                        <td th:text="${student.rollNumber}"></td>
+                        <td th:text="${student.name}"></td>
+                        <td th:text="${student.department}"></td>
+                        <td th:text="${student.year}"></td>
+                        <td th:text="${student.email}"></td>
+                        <td>
+                            <a th:href="@{/students/view/{id}(id=${student.id})}" class="btn btn-secondary btn-sm">View</a>
+                            <a th:href="@{/attendance/{id}(id=${student.id})}" class="btn btn-secondary btn-sm">Attendance</a>
+                            <a th:href="@{/marks/{id}(id=${student.id})}" class="btn btn-secondary btn-sm">Marks</a>
+                            <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn btn-primary btn-sm">Edit</a>
+                            <a th:href="@{/students/delete/{id}(id=${student.id})}" class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this student?');">Delete</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${students.isEmpty()}">
+                        <td colspan="6" style="text-align:center; color:#6b7280;">No students added yet.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
